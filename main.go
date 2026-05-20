@@ -7,9 +7,10 @@ import (
 )
 
 // Demo consumer for CVE-2023-29401. The vulnerable code path is
-// Context.FileAttachment with a user-controlled filename — Endor's
-// configexposurescanner detects this pattern and tags the finding
-// as EXPLOITABLE.
+// Context.FileAttachment with a user-controlled filename. The unsanitized
+// filename reaches the Content-Disposition header and lets an attacker
+// force the browser to save the response as a different filename — or
+// inject header values via CR/LF.
 func main() {
 	r := gin.Default()
 
